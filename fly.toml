@@ -33,3 +33,12 @@ swap_size_mb = 128
   cpu_kind = 'shared'
   cpus = 1
   memory_mb = 512
+
+[[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "15s"
+    method = "GET"
+    path = "/"
+    # Si la API tarda más de 5s en responder o da error en 3 intentos seguidos, 
+    # Fly asumirá que está bloqueada y reiniciará el contenedor automáticamente.
