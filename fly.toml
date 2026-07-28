@@ -1,3 +1,8 @@
+# fly.toml app configuration file generated for evo-brillant on 2026-07-28T19:26:36Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
 app = 'evo-brillant'
 swap_size_mb = 128
 
@@ -24,10 +29,11 @@ swap_size_mb = 128
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = false
-  auto_start_machines = false
+  auto_stop_machines = 'off'
+  auto_start_machines = true
   min_machines_running = 1
   processes = ['app']
+  checks = [{ grace_period = '15s', interval = '30s', method = 'GET', path = '/', timeout = '5s' }]
 
 [[vm]]
   cpu_kind = 'shared'
